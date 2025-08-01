@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: laravel-portfolio
+    env: docker
+    # Ganti dengan URL repositori Git Anda
+    repo: https://github.com/YOUR_USERNAME/YOUR_REPO.git # <-- GANTI INI
+    branch: main # <-- GANTI DENGAN BRANCH UTAMA ANDA
+    # Dockerfile akan secara otomatis terdeteksi di root
+    healthCheckPath: / # Memverifikasi bahwa aplikasi berjalan
+    envVars:
+      # --- Kunci Rahasia (Secret Keys) ---
+      # Render akan membuat nilai ini secara otomatis saat deploy pertama.
+      # Anda juga bisa menyalinnya dari file .env lokal Anda.
+      - key: APP_KEY
+        generateValue: true
+
+      # --- Variabel Publik ---
+      # Variabel ini aman untuk disimpan langsung di file YAML.
+      - key: APP_NAME
+        value: "My Portfolio"
+      - key: APP_URL
+        fromService:
+          type: web
+          name: laravel-portfolio
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: LOG_CHANNEL
+        value: stderr
+      # Mengatur driver default untuk cache, queue, dan session agar tidak mencoba
+      # terhubung ke database atau Redis.
+      - key: CACHE_DRIVER
+        value: file
+      - key: SESSION_DRIVER
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
